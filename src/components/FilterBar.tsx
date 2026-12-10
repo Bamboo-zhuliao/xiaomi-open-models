@@ -139,7 +139,7 @@ export function FilterBar({
           </div>
 
           <div className="filter-count">
-            <span className="filter-count-num">
+            <span className="filter-count-num" key={shown}>
               <b>{shown}</b> / {total}
             </span>
             {dirty ? (

@@ -1,6 +1,6 @@
 ---
 feature: paper-instruments-ui
-status: in-progress
+status: delivered
 updated: 2026-12-10
 source: redesign/paper-instruments
 ---
@@ -8,7 +8,23 @@ source: redesign/paper-instruments
 # 「纸与仪器」UI 重设计
 
 ## Report
-[Not finalized yet]
+
+**What was built** — UI 全面推倒重写为「纸与仪器」（Paper & Instruments）鉴证文书版式，对标 `pbakaus/impeccable` 的设计语汇。创意北极星是「一份被反复校对过的鉴证文书」，而非商品橱窗。
+
+- **token 体系**：OKLCH 角色化，亮暗双主题各自独立设计（暗色靠亮度分层抬升，非机械反转）；裸色值只存在于 `tokens.css`。
+- **用色铁律落地**：`accent` 仅限主操作 / 焦点环 / 选中态 / 链接；语义色 `sev-*` 仅限许可状态（行首色条 / 抽屉判定条 / 普查条段 / 图例标识）。
+- **版式推倒**：28 张圆角卡片 → 密排索引表（行首 3px 语义色条、等宽列、发丝线）；居中弹层 → 右侧抽屉（判定条 + 定义表 + 编号风险 + 书目式来源）；5 个色块数字 → 一条水平堆叠普查条 + 图例表；橙色左边框卡片 → 编号注解体。
+- **字体**：超大 `display` 与极小等宽 `label` 形成主旋律；中文行高 1.78；数字 `tabular-nums`。不加载境外 CDN 字体，不引入组件库。
+- **动效仅三处**：抽屉右滑、行悬停底色、筛选计数淡入。
+- **可访问性**：抽屉初始聚焦 + Tab 焦点陷阱 + Escape 关闭 + 焦点还原到触发行；索引行键盘可达。
+- **工具**：`tools/contrast-check.py` —— OKLCH → sRGB → WCAG 对比度核验，作为收工门槛。
+
+**Verification** —
+- `python validate.py` — PASS（28 models、无重复 id、枚举合法、必填齐全）
+- `python tools/contrast-check.py` — PASS（亮暗两套共 38 组文字/底色配对全部 ≥ 4.5:1；首轮抓出 7 处不达标并修复）
+- `npm run build` — PASS（tsc + vite，338ms）
+- 浏览器实走 — PASS：黄金路径（筛选 商用=禁止 → 1/28）、边界（加 领域=驾驶 → 0/28 空态）、重置 → 28/28、检索 TabLDM → 1/28 / zzz → 0/28、长型号名 2 行折行无溢出、抽屉判定条（ControlFoley 红色禁商用带）、亮暗切换且刷新持久化、Escape 关闭并把焦点还给触发行
+- 两轮独立评审 — 首审 request-changes（3 CRITICAL：语义色越界 / accent 越界 / 组件层裸色值 + 抽屉无焦点管理）→ 全部整改 → 复审 **approve，0 CRITICAL**
 
 ## [S1] Problem
 
@@ -155,18 +171,18 @@ v0.1 的 UI 被判定审美不合格。按 `pbakaus/impeccable`（125k★，"cat
 
 ## Tasks
 
-- [ ] T1: OKLCH 双主题 token 体系 — acceptance: 亮暗两组角色变量齐备，组件内无裸色值 (covers: S2.2, S2.6)
-- [ ] T2: 字阶与排版基元 — acceptance: `--font-*` 与字阶变量落地，中文行高 ≥ 1.75 (covers: S2.3)
-- [ ] T3: 报头 / Hero / 版本记骨架 — acceptance: 左对齐编排式 Hero + 发丝线统计横带 (covers: S2.5-1,2,8)
-- [ ] T4: 索引表替换卡片网格 — acceptance: 28 行密排表，行悬停无位移无阴影 (covers: S2.4, S2.5-4)
-- [ ] T5: 详情抽屉替换居中弹层 — acceptance: 右侧抽屉含判定条/定义表/风险/书目 (covers: S2.4, S2.5-5)
-- [ ] T6: 筛选栏下划线式改造 — acceptance: 等宽标签 + 下划线控件 + 实时计数 (covers: S2.4, S2.5-3)
-- [ ] T7: 许可普查条 + 三个坑注释体 — acceptance: 水平堆叠条 + 图例表；三条编号注解 (covers: S2.5-6,7)
-- [ ] T8: 对比度脚本核验 + 浏览器走查 — acceptance: 亮暗两套全部文字对比度达标并有记录 (covers: S2.7) (depends: T1, T2, T3, T4, T5, T6, T7)
+- [x] T1: OKLCH 双主题 token 体系 — acceptance: 亮暗两组角色变量齐备，组件内无裸色值 (covers: S2.2, S2.6)
+- [x] T2: 字阶与排版基元 — acceptance: `--font-*` 与字阶变量落地，中文行高 ≥ 1.75 (covers: S2.3)
+- [x] T3: 报头 / Hero / 版本记骨架 — acceptance: 左对齐编排式 Hero + 发丝线统计横带 (covers: S2.5-1,2,8)
+- [x] T4: 索引表替换卡片网格 — acceptance: 28 行密排表，行悬停无位移无阴影 (covers: S2.4, S2.5-4)
+- [x] T5: 详情抽屉替换居中弹层 — acceptance: 右侧抽屉含判定条/定义表/风险/书目 (covers: S2.4, S2.5-5)
+- [x] T6: 筛选栏下划线式改造 — acceptance: 等宽标签 + 下划线控件 + 实时计数 (covers: S2.4, S2.5-3)
+- [x] T7: 许可普查条 + 三个坑注释体 — acceptance: 水平堆叠条 + 图例表；三条编号注解 (covers: S2.5-6,7)
+- [x] T8: 对比度脚本核验 + 浏览器走查 — acceptance: 亮暗两套全部文字对比度达标并有记录 (covers: S2.7) (depends: T1, T2, T3, T4, T5, T6, T7)
 
 ## Journey log
 
 - **2026-12-10 · 审美基线取自「设计品味规范」仓库**：GitHub 上已出现给编码代理用的设计语汇仓库（`pbakaus/impeccable` 125k★、`VoltAgent/awesome-design-md` 138k★ 134 个品牌档、`nextlevelbuilder/ui-ux-pro-max-skill` 162k★）。它们把「审美」写成了可核验的规则（OKLCH 角色化、对比度下限、Severity Rule）。后续任何 UI 工作应先读这类规范，再动笔；凭印象套模板必然产出 AI slop。
-- **2026-12-10 · 首轮评审抓出 3 条 CRITICAL，全是「自己立的规矩自己破」**：语义色用到风险计数与注解编号、accent 用到装饰点与筛选计数、组件里出现裸色值（%23888、oklch(16% …)）。讽刺的是这三条正是 S1 要清除的反模式。教训：**设计契约要配自动核查**，否则写完就漂移。已补 	ools/contrast-check.py，但色值角色纪律目前只能靠评审 —— 后续应加 lint 规则（禁止组件层裸色、禁止 sev-* 出现在许可状态之外）。
-- **2026-12-10 · spec 自身也会与自己的规则冲突**：S2.2 表里 	ext-faint 写 58%，实算 4.09:1 违反同节的 4.5:1 铁律。设计文档必须像代码一样被校验，不能只靠人读。
+- **2026-12-10 · 首轮评审抓出 3 条 CRITICAL，全是「自己立的规矩自己破」**：语义色用到风险计数与注解编号、accent 用到装饰点与筛选计数、组件里出现裸色值（`%23888`、`oklch(16% …)`）。讽刺的是这三条正是 S1 要清除的反模式。教训：**设计契约要配自动核查**，否则写完就漂移。已补 `tools/contrast-check.py`，但色值角色纪律目前只能靠评审 —— 后续应加 lint 规则（禁止组件层裸色、禁止 `sev-*` 出现在许可状态之外）。
+- **2026-12-10 · spec 自身也会与自己的规则冲突**：S2.2 表里 `text-faint` 写 58%，实算 4.09:1 违反同节的 4.5:1 铁律。设计文档必须像代码一样被校验，不能只靠人读。
 - **2026-12-10 · 气质错配比配色错误更致命**：v0.1 用了「小米橙 + 圆角卡片」，单看色值没问题，但气质是商品橱窗，而内容本质是鉴证文书。设计起点应先定**创意北极星**（这份东西应该像什么），再落 token；反过来必然做出谁都像、谁都不像的页面。

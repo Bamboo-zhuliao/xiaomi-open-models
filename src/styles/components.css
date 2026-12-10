@@ -206,12 +206,22 @@
   padding-bottom: 8px;
 }
 
+/* 允许的第三处动效：筛选计数淡入 */
 .filter-count-num {
   font-family: var(--font-mono);
   font-size: var(--fs-body-sm);
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
-  transition: opacity var(--dur-fast) var(--ease);
+  animation: count-in var(--dur-fast) var(--ease);
+}
+
+@keyframes count-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .filter-count-num b {
