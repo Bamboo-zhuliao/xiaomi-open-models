@@ -1,6 +1,10 @@
-import json, collections
-p = r"D:\UGit\xiaomi-open-models\models.json"
-d = json.load(open(p, encoding="utf-8"))
+"""models.json integrity check. Path resolved relative to this script; runs on any machine / CI."""
+import collections
+import json
+from pathlib import Path
+
+p = Path(__file__).resolve().parent / "models.json"
+d = json.loads(p.read_text(encoding="utf-8"))
 ms = d["models"]
 print("JSON OK  models=%d" % len(ms))
 
