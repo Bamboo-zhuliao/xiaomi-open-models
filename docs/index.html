@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1a1a'/%3E%3Crect x='9' y='9' width='14' height='2' fill='%23fff'/%3E%3Crect x='9' y='15' width='10' height='2' fill='%23fff'/%3E%3Crect x='9' y='21' width='6' height='2' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="小米 AI 模型族可部署性与许可鉴证 —— 哪些开源权重能私有化部署、许可允不允许商用、要多少显存、跑在什么栈上。逐条核验，可回溯到一手来源。"
+    />
+    <title>小米开源模型图谱 · 可部署性与许可鉴证</title>
+    <script>
+      // 首帧前定主题，避免闪烁
+      (function () {
+        try {
+          var s = localStorage.getItem("atlas-theme");
+          var t =
+            s === "light" || s === "dark"
+              ? s
+              : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/xiaomi-open-models/assets/index-Du5Gos4p.js"></script>
+    <link rel="stylesheet" crossorigin href="/xiaomi-open-models/assets/index-CNdxhle7.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
