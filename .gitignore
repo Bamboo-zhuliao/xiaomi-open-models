@@ -4,11 +4,11 @@ __pycache__/
 .venv/
 venv/
 
-# Node (for the upcoming selector UI)
+# Node
 node_modules/
 dist/
-.next/
-out/
+.serve/
+*.local
 
 # Editors / OS
 .DS_Store
@@ -20,3 +20,4 @@ Thumbs.db
 # Local env
 .env
 .env.local
+*.tsbuildinfo

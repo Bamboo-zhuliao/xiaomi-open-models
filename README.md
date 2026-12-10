@@ -1,12 +1,15 @@
 # xiaomi-open-models
 
-> 小米 AI 模型族 · **可部署性与许可数据集**
+> 小米 AI 模型族 · **可部署性与许可数据集 + 选型器**
 >
 > 回答一个问题：*哪些小米开源权重能私有化部署？许可允不允许商用？要多少显存？跑在什么栈上？*
+
+**[在线选型器](https://bamboo-zhuliao.github.io/xiaomi-open-models/)** · [数据 models.json](models.json) · [字段说明](#数据结构) · [许可纪律](#️-许可纪律这个仓库存在的最大理由)
 
 [![data](https://img.shields.io/badge/models-28-blue)](models.json)
 [![license-data](https://img.shields.io/badge/data--license-CC%20BY%204.0-green)](LICENSE)
 [![verified](https://img.shields.io/badge/verified--on-2026--12--10-orange)]()
+[![stack](https://img.shields.io/badge/stack-React%20%2B%20TypeScript%20%2B%20Vite-61dafb)]()
 
 ---
 
@@ -123,11 +126,35 @@ const picks = data.models.filter(m =>
 python validate.py
 ```
 
+## 选型器 UI
+
+`src/` 是一个 React + TypeScript + Vite 单页应用，视觉对齐 mi.com 的设计语言（小米橙 `#FF6700`、白底、圆角卡片、语义色徽章）。
+
+已实现：
+
+- **六维筛选**：能力领域 / 部署方式 / 商用要求 / 可用性分档 / 权重可得性 / 关键词搜索
+- **模型卡片**：许可徽章（语义配色）+ 分档徽章 + 规模/显存 + 风险计数
+- **详情弹层**：许可结论横幅、完整字段表、已知风险、一手来源链接
+- **许可分布图**：28 个型号的实际许可分布，一眼看清「小米开源 ≠ 统一许可」
+- **三个坑**：踩过才知道的许可陷阱
+
+### 本地开发
+
+```bash
+npm install
+npm run dev        # 开发服务器
+npm run build      # 类型检查 + 构建到 dist/
+npm run preview    # 预览构建产物
+python validate.py # 校验数据完整性
+```
+
+推送到 `main` 后，GitHub Actions 会自动校验数据、构建并部署到 GitHub Pages（见 `.github/workflows/deploy.yml`）。
+
 ## 路线图
 
 - [x] `models.json` — 28 个型号的结构化数据，逐条可回溯
 - [x] `validate.py` — 数据完整性校验
-- [ ] **选型器 UI** — 输入「任务 / 显存预算 / 部署方式 / 是否商用」，输出推荐方案
+- [x] **选型器 UI** — 六维筛选 + 卡片 + 详情弹层 + 许可分布
 - [ ] 许可合规速查页 — 决策树 + 风险标注 + 导出 PDF
 - [ ] 部署成本估算器 — 日活/并发 → GPU 需求与月成本区间
 
