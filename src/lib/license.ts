@@ -1,70 +1,68 @@
 import type { CommercialUse, LicenseId, Model } from "../types";
 
-export type LicenseTone = "ok" | "ban" | "api" | "unknown";
+/** 许可语义色阶 —— Severity。仅用于许可状态，禁止挪作装饰。 */
+export type Tone = "ok" | "warn" | "danger" | "unknown";
 
-const TONE: Record<LicenseId, LicenseTone> = {
+const TONE: Record<LicenseId, Tone> = {
   MIT: "ok",
   "Apache-2.0": "ok",
-  "CC-BY-NC-4.0": "ban",
-  "platform-tos": "api",
+  "CC-BY-NC-4.0": "danger",
+  "platform-tos": "warn",
   unverified: "unknown",
 };
 
-export function licenseTone(license: LicenseId): LicenseTone {
+const INK: Record<Tone, string> = {
+  ok: "lic-ok",
+  warn: "lic-warn",
+  danger: "lic-danger",
+  unknown: "lic-unknown",
+};
+
+export function tone(license: LicenseId): Tone {
   return TONE[license] ?? "unknown";
 }
 
-export function licenseBadgeClass(license: LicenseId): string {
-  return `badge badge-license-${licenseTone(license)}`;
+export function toneInkClass(license: LicenseId): string {
+  return INK[tone(license)];
 }
 
-export function licenseBannerClass(license: LicenseId): string {
-  return `license-banner ${licenseTone(license)}`;
+export function rowToneVar(license: LicenseId): string {
+  return `var(--sev-${tone(license)})`;
 }
 
-export function commercialLabel(use: CommercialUse): string {
-  switch (use) {
-    case "yes":
-      return "可商用";
-    case "no":
-      return "禁止商用";
-    case "with-conditions":
-      return "受条款约束";
-    default:
-      return "未确认";
-  }
-}
-
-export function licenseHeadline(license: LicenseId): string {
-  switch (licenseTone(license)) {
+export function verdictTitle(license: LicenseId): string {
+  switch (tone(license)) {
     case "ok":
       return `许可 ${license} · 可商用`;
-    case "ban":
+    case "warn":
+      return `许可 ${license} · 受条款约束`;
+    case "danger":
       return `许可 ${license} · 禁止商用`;
-    case "api":
-      return `许可 ${license} · 仅限平台 API`;
     default:
-      return `许可未核实 · 禁止据此决策`;
+      return "许可未核实 · 不得据此决策";
   }
 }
 
-export function licenseBody(m: Model): string {
+export function verdictBody(m: Model): string {
   if (m.license_note) return m.license_note;
-  switch (licenseTone(m.license)) {
+  switch (tone(m.license)) {
     case "ok":
       return "保留版权声明即可商用、可闭源衍生。Apache-2.0 另含专利授权条款。";
-    case "ban":
-      return "权重禁止商用，仅限研究/非商业用途。商用需另行谈判授权。";
-    case "api":
+    case "warn":
       return "无公开权重，只能通过平台 API 调用，受平台服务条款与计费约束。";
+    case "danger":
+      return "权重禁止商用，仅限研究/非商业用途。商用需另行谈判授权。";
     default:
       return "一手模型卡未核实到许可声明。必须先查模型卡，不得据此做商用判断。";
   }
 }
 
-export function tierClass(tier: string): string {
-  return tier === "A" ? "badge badge-tier-a" : "badge badge-tier";
-}
+export const COMMERCIAL_LABEL: Record<CommercialUse, string> = {
+  yes: "可商用",
+  no: "禁止商用",
+  "with-conditions": "受条款约束",
+  unknown: "未确认",
+};
 
 export const DEPLOY_LABEL: Record<string, string> = {
   single_gpu: "自建 · 单卡",
@@ -93,3 +91,5 @@ export const DOMAIN_LABEL: Record<string, string> = {
   driving: "驾驶",
   mt: "翻译",
 };
+
+export const TIER_RANK: Record<string, number> = { A: 0, B: 1, C: 2, D: 3, E: 4 };
