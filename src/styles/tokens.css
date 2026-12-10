@@ -167,3 +167,10 @@
 
   --scrim: oklch(0% 0 0 / 0.55);
 }
+
+/* 打印输出：强制黑白，与主题无关 */
+:root {
+  --print-paper: #ffffff;
+  --print-ink: #000000;
+  --print-rule: #000000;
+}

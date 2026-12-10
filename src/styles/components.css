@@ -880,3 +880,348 @@
     gap: var(--s-5);
   }
 }
+
+/* ============================================================
+   仪器 02 / 03 —— 合规速查 · 成本估算
+   同一套「纸与仪器」语汇：发丝线、等宽标签、极小圆角。
+   语义色 sev-* 仅出现在合规判定条（属许可状态）；
+   成本视图不用语义色，靠字重与墨色分层。
+   ============================================================ */
+
+.instrument {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.instrument-controls {
+  position: sticky;
+  top: calc(var(--masthead-h) + var(--s-5));
+}
+
+.instrument-result {
+  border-left: var(--hairline) solid var(--rule);
+  padding-left: var(--s-7);
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .instrument {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+  .instrument-controls {
+    position: static;
+  }
+  .instrument-result {
+    border-left: 0;
+    border-top: var(--hairline) solid var(--rule);
+    padding-left: 0;
+    padding-top: var(--s-6);
+  }
+}
+
+/* ── 用途选择 ───────────────────────────────────────────── */
+
+.usage-set {
+  border: 0;
+  margin-top: var(--s-5);
+}
+
+.usage-set > legend {
+  margin-bottom: var(--s-3);
+  padding: 0;
+}
+
+.usage-grid {
+  display: grid;
+  gap: var(--hairline);
+  background: var(--rule);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.usage-opt {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  grid-template-areas: "mark title" ". hint";
+  gap: 2px var(--s-3);
+  align-items: baseline;
+  padding: 11px var(--s-4);
+  background: var(--paper);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.usage-opt:hover {
+  background: var(--paper-deep);
+}
+
+.usage-opt.is-on {
+  background: var(--accent-soft);
+}
+
+.usage-opt input {
+  grid-area: mark;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.usage-opt-t {
+  grid-area: title;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.usage-opt-h {
+  grid-area: hint;
+  font-family: var(--font-mono);
+  font-size: var(--fs-tag);
+  letter-spacing: var(--tr-tag);
+  color: var(--text-faint);
+}
+
+/* ── 滑块 ───────────────────────────────────────────────── */
+
+.slider-row {
+  margin-bottom: var(--s-5);
+}
+
+.slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: 9px;
+}
+
+.slider-val {
+  color: var(--ink);
+  font-size: var(--fs-body-sm);
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 18px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--edge);
+  border-radius: var(--r-pill);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: var(--hairline) solid var(--paper);
+  box-shadow: 0 0 0 1px var(--edge);
+  transition: background var(--dur-fast) var(--ease);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  background: var(--accent);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: var(--edge);
+  border-radius: var(--r-pill);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: var(--hairline) solid var(--paper);
+}
+
+input[type="range"]:hover::-moz-range-thumb {
+  background: var(--accent);
+}
+
+/* ── 假设面板 ───────────────────────────────────────────── */
+
+.assume {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.assume > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.assume > summary:hover {
+  color: var(--ink);
+}
+
+.assume > summary::-webkit-details-marker {
+  display: none;
+}
+
+.assume > summary::before {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+.assume[open] > summary::before {
+  content: "\2212";
+}
+
+.assume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+
+@media (max-width: 620px) {
+  .assume-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 成本结论（不用语义色）───────────────────────────── */
+
+.cost-verdict {
+  padding-bottom: var(--s-5);
+  border-bottom: var(--hairline) solid var(--rule);
+  margin-bottom: var(--s-2);
+}
+
+.cost-verdict-t {
+  margin: var(--s-3) 0 var(--s-3);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--tr-title);
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+
+.cost-verdict-s {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  padding: 3px 9px;
+  border: var(--hairline) solid var(--edge);
+  border-radius: var(--r-pill);
+}
+
+/* ── 主操作按钮（accent 的合法领地）─────────────────── */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 11px 20px;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: var(--r-sm);
+  transition: filter var(--dur-fast) var(--ease);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-primary:active {
+  filter: brightness(0.94);
+}
+
+.instrument-actions {
+  padding-top: var(--s-5);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+/* ── 视图切换 ───────────────────────────────────────────── */
+
+.view[hidden] {
+  display: none;
+}
+
+.nav-tab {
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  border-bottom: var(--hairline) solid transparent;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+}
+
+.nav-tab.is-on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ── 打印 / 导出 PDF ─────────────────────────────────────── */
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .masthead,
+  .filters-wrap,
+  .instrument-controls,
+  .instrument-actions,
+  .colophon {
+    display: none !important;
+  }
+  .instrument {
+    grid-template-columns: 1fr;
+  }
+  .instrument-result {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .print-only {
+    display: block;
+  }
+  body {
+    background: var(--print-paper);
+    color: var(--print-ink);
+  }
+  .drawer-verdict {
+    border: 1px solid var(--print-rule);
+  }
+}

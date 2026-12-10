@@ -61,27 +61,34 @@ OKLCH = re.compile(
 
 
 def parse_blocks(css: str):
+    """同主题可能有多个块（如末尾的打印 token），变量需合并而非覆盖。"""
     out = {}
     for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
         sel, body = m.group(1).strip(), m.group(2)
         last = sel.splitlines()[-1].strip() if sel.splitlines() else sel
-        if last == ":root" or last.startswith('[data-theme="dark"]'):
-            theme = "dark" if "dark" in last else "light"
-            vals = {}
-            for line in body.splitlines():
-                if ":" not in line or not line.strip().startswith("--"):
-                    continue
-                name, raw = line.split(":", 1)
-                name = name.strip()
-                raw = raw.split(";")[0].strip()
-                mm = OKLCH.search(raw)
-                if mm:
-                    L = float(mm.group(1)) / 100.0
-                    C = float(mm.group(2))
-                    H = float(mm.group(3))
-                    alpha = float(mm.group(4)) if mm.group(4) else 1.0
-                    vals[name] = (L, C, H, alpha)
-            out[theme] = vals
+        themes = []
+        if last == ":root" or last == "html":
+            themes.append("light")
+        if 'data-theme="dark"' in sel:
+            themes.append("dark")
+        if not themes:
+            continue
+        vals = {}
+        for line in body.splitlines():
+            if ":" not in line or not line.strip().startswith("--"):
+                continue
+            name, raw = line.split(":", 1)
+            name = name.strip()
+            raw = raw.split(";")[0].strip()
+            mm = OKLCH.search(raw)
+            if mm:
+                L = float(mm.group(1)) / 100.0
+                C = float(mm.group(2))
+                H = float(mm.group(3))
+                alpha = float(mm.group(4)) if mm.group(4) else 1.0
+                vals[name] = (L, C, H, alpha)
+        for t in themes:
+            out.setdefault(t, {}).update(vals)
     return out
 
 

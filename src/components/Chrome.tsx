@@ -1,29 +1,42 @@
 /* ── 报头 ───────────────────────────────────────────────── */
 
+export type ViewId = "atlas" | "compliance" | "cost";
+
+export const VIEWS: Array<{ id: ViewId; label: string }> = [
+  { id: "atlas", label: "图谱" },
+  { id: "compliance", label: "合规" },
+  { id: "cost", label: "成本" },
+];
+
 export function Masthead({
   theme,
   onToggleTheme,
+  view,
+  onView,
 }: {
   theme: "light" | "dark";
   onToggleTheme: () => void;
+  view: ViewId;
+  onView: (v: ViewId) => void;
 }) {
   return (
     <header className="masthead">
       <div className="shell masthead-in">
-        <a className="wordmark" href="#top">
+        <a className="wordmark" href="#top" onClick={() => onView("atlas")}>
           <span className="wordmark-mark" aria-hidden="true" />
           <span className="t-tag wordmark-text">XIAOMI OPEN MODEL ATLAS</span>
         </a>
-        <nav className="masthead-nav">
-          <a className="t-label nav-link" href="#index">
-            索引
-          </a>
-          <a className="t-label nav-link" href="#census">
-            许可普查
-          </a>
-          <a className="t-label nav-link" href="#notes">
-            注解
-          </a>
+        <nav className="masthead-nav" aria-label="仪器切换">
+          {VIEWS.map((v) => (
+            <button
+              key={v.id}
+              className={`t-label nav-tab${view === v.id ? " is-on" : ""}`}
+              aria-current={view === v.id ? "page" : undefined}
+              onClick={() => onView(v.id)}
+            >
+              {v.label}
+            </button>
+          ))}
           <a
             className="t-label nav-link"
             href="https://github.com/Bamboo-zhuliao/xiaomi-open-models"
