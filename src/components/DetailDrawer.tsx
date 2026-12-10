@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { Model } from "../types";
 import {
   COMMERCIAL_LABEL,
@@ -11,17 +11,56 @@ import {
   verdictTitle,
 } from "../lib/license";
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), select, input, textarea, [tabindex]:not([tabindex="-1"])';
+
 export function DetailDrawer({ model, onClose }: { model: Model; onClose: () => void }) {
+  const panelRef = useRef<HTMLElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
-    const prev = document.body.style.overflow;
+    const opener = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+
+    // 初始焦点进入抽屉
+    closeRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      // 焦点陷阱：Tab 只在抽屉内循环
+      const panel = panelRef.current;
+      if (!panel) return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (e.shiftKey && (active === first || !panel.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !panel.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
+
+    document.addEventListener("keydown", onKeyDown);
+
     return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      // 焦点还给触发行
+      opener?.focus?.();
     };
   }, [onClose]);
 
@@ -29,6 +68,7 @@ export function DetailDrawer({ model, onClose }: { model: Model; onClose: () => 
     <>
       <div className="drawer-scrim" onClick={onClose} role="presentation" />
       <aside
+        ref={panelRef}
         className="drawer"
         role="dialog"
         aria-modal="true"
@@ -47,7 +87,7 @@ export function DetailDrawer({ model, onClose }: { model: Model; onClose: () => 
               {model.org} · {model.family}
             </p>
           </div>
-          <button className="drawer-close" onClick={onClose} aria-label="关闭">
+          <button ref={closeRef} className="drawer-close" onClick={onClose} aria-label="关闭">
             ×
           </button>
         </div>

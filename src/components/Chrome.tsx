@@ -37,7 +37,6 @@ export function Masthead({
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "切换到亮色" : "切换到暗色"}
           >
-            <span className="theme-toggle-mark" aria-hidden="true" />
             {theme === "dark" ? "DARK" : "LIGHT"}
           </button>
         </nav>
@@ -91,7 +90,7 @@ export function Hero({
           <div className="t-label stat-key">已知许可陷阱</div>
         </div>
         <div className="stat-item">
-          <div className="stat-value" style={{ fontSize: "17px", letterSpacing: 0 }}>
+          <div className="stat-value" style={{ fontSize: "var(--fs-h3)", letterSpacing: 0 }}>
             {verifiedOn}
           </div>
           <div className="t-label stat-key">核验日期</div>

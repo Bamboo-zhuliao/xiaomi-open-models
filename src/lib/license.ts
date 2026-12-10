@@ -27,7 +27,7 @@ export function toneInkClass(license: LicenseId): string {
 }
 
 export function rowToneVar(license: LicenseId): string {
-  return `var(--sev-${tone(license) === "danger" ? "danger" : tone(license)})`;
+  return `var(--sev-${tone(license)})`;
 }
 
 export function verdictTitle(license: LicenseId): string {

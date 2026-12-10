@@ -30,18 +30,20 @@ function Field(props: {
       <label className="t-label field-label" htmlFor={props.id}>
         {props.label}
       </label>
-      <select
-        id={props.id}
-        className="field-select"
-        value={props.value}
-        onChange={(e) => props.onChange(e.target.value)}
-      >
-        {props.options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
+      <div className="field-select-wrap">
+        <select
+          id={props.id}
+          className="field-select"
+          value={props.value}
+          onChange={(e) => props.onChange(e.target.value)}
+        >
+          {props.options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </div>
     </div>
   );
 }

@@ -102,6 +102,9 @@
 
   --hairline: 1px;
 
+  /* 抽屉/浮层遮罩 */
+  --scrim: oklch(16% 0 0 / 0.32);
+
   /* ── 动效（仅三处允许）─────────────────────────────────── */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 120ms;
@@ -111,6 +114,7 @@
   --measure: 62ch;
   --shell: 1180px;
   --masthead-h: 56px;
+  --filter-h: 96px;
   --drawer-w: 520px;
 }
 
@@ -160,4 +164,6 @@
   --sev-unknown-ink: oklch(76% 0.004 255);
   --sev-unknown-soft: oklch(58% 0.004 255 / 0.16);
   --sev-unknown-on: oklch(13% 0 0);
+
+  --scrim: oklch(0% 0 0 / 0.55);
 }
